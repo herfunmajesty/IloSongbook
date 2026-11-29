@@ -5,6 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="description" content="">
+<link rel="icon" href="../images/icon.png" sizes="32x32" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="UkeSongbook" />
+<link rel="apple-touch-icon" href="/images/icon-192.png" />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap" rel="stylesheet">
 <title>Krakow Ukulele & Sing Tuesdays</title>
 
@@ -88,104 +95,8 @@ ul { list-style: none; padding-left: 0px; }
 					</li>
 				
 					<li>
-						<a href="🎅All-I-Want-For-Christmas-Is-You.html" name="A2">
-						A2 - 🎅All I Want For Christmas Is You 
-						</a>
-						<small> - 
-							<em> Mariah Carey and Walter Afanasieff -	</em> 
-						</small>
-						<span class= "text-danger" >
-							<small><b>Hard</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="🎅Happy-Xmas.html" name="A3">
-						A3 - 🎅Happy Xmas 
-						</a>
-						<small> - 
-							<em> John Lennon -	</em> 
-						</small>
-						<span class= "text-warning" >
-							<small><b>Medium</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="🎅Have-Yourself-A-Merry-Little-Christmas.html" name="A4">
-						A4 - 🎅Have Yourself A Merry Little Christmas 
-						</a>
-						<small> - 
-							<em> Judy Garland/Sam Smith -	</em> 
-						</small>
-						<span class= "text-danger" >
-							<small><b>Hard</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="🎅Jingle-Bell-Rock.html" name="A5">
-						A5 - 🎅Jingle Bell Rock 
-						</a>
-						<small> - 
-							<em> Joseph Beal and Jim Boothe -	</em> 
-						</small>
-						<span class= "text-warning" >
-							<small><b>Medium</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="🎅Jingle-Bells.html" name="A6">
-						A6 - 🎅Jingle Bells 
-						</a>
-						<small> - 
-							<em> J.S. Pierpont -	</em> 
-						</small>
-						<span class= "text-success" >
-							<small><b>Easy</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="🎅Last-Christmas.html" name="A7">
-						A7 - 🎅Last Christmas 
-						</a>
-						<small> - 
-							<em> Wham! -	</em> 
-						</small>
-						<span class= "text-success" >
-							<small><b>Easy</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="🎅Let-It-Snow.html" name="A8">
-						A8 - 🎅Let It Snow 
-						</a>
-						<small> - 
-							<em> Sammy Cahn and Jule Styne -	</em> 
-						</small>
-						<span class= "text-warning" >
-							<small><b>Medium</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="🎅Santa-Claus-Is-Coming-To-Town.html" name="A9">
-						A9 - 🎅Santa Claus Is Coming To Town 
-						</a>
-						<small> - 
-							<em> Haven Gillespie and J. F. Coots -	</em> 
-						</small>
-						<span class= "text-warning" >
-							<small><b>Medium</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="Stir-It-Up.html" name="A10">
-						A10 - Stir It Up 
+						<a href="Stir-It-Up.html" name="A2">
+						A2 - Stir It Up 
 						</a>
 						<small> - 
 							<em> Bob Marley -	</em> 
@@ -196,20 +107,8 @@ ul { list-style: none; padding-left: 0px; }
 					</li>
 				
 					<li>
-						<a href="🎅White-Christmas.html" name="A11">
-						A11 - 🎅White Christmas 
-						</a>
-						<small> - 
-							<em> Bing Crosby -	</em> 
-						</small>
-						<span class= "text-warning" >
-							<small><b>Medium</b></small>
-						</span>
-					</li>
-				
-					<li>
-						<a href="You-And-I.html" name="A12">
-						A12 - You And I 
+						<a href="You-And-I.html" name="A3">
+						A3 - You And I 
 						</a>
 						<small> - 
 							<em> Ingrid Michaelson -	</em> 
@@ -381,6 +280,18 @@ ul { list-style: none; padding-left: 0px; }
 			sortedSongs.forEach(song => songsList.appendChild(song));
 			}
 		});
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('/sw.js').then(function(reg) {
+        console.log('PWA ServiceWorker registered with scope:', reg.scope);
+        reg.update();
+      }).catch(function(err) {
+        console.warn('PWA ServiceWorker registration failed:', err);
+      });
+    });
+  }
 </script>
 </body>
 </html>
