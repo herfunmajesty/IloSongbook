@@ -8,6 +8,8 @@ const CORE_ASSETS = [
   '/songs.html',
   '/how.html',
   '/manifest.json',
+  '/song-controls.css',
+  '/song-controls.js',
   '/images/icon.png',
   '/images/icon.PNG',
   '/images/icon-192.png',
