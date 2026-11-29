@@ -1,5 +1,5 @@
 // Service Worker for Krakow Ukulele Songbook PWA
-const CACHE_NAME = 'uke-songbook-20261129171755';
+const CACHE_NAME = 'uke-songbook-20261129213422';
 
 // Core application shell files needed for basic offline functionality
 const CORE_ASSETS = [
@@ -72,7 +72,7 @@ const ALL_SONGS_AND_CHORDS = [
   "/Creep.html",
   "/Dancing-Queen.html",
   "/Do-I-Wanna-Know.html",
-  "/🔥Dog-Days-Are-Over.html",
+  "/Dog-Days-Are-Over.html",
   "/Don't-Let-Me-Be-Misunderstood.html",
   "/Don't-Let-Me-Down.html",
   "/Don't-Look-Back-In-Anger.html",
@@ -201,7 +201,7 @@ const ALL_SONGS_AND_CHORDS = [
   "/Take-Me-Home-Country-Roads.html",
   "/Take-Me-Out.html",
   "/Take-On-Me.html",
-  "/🔥Teenage-Dirtbag.html",
+  "/Teenage-Dirtbag.html",
   "/Tender.html",
   "/The-Final-Countdown.html",
   "/The-Judge.html",

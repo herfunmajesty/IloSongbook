@@ -445,7 +445,7 @@ def build_songbook():
     dest_directory = os.path.join(os.getcwd(), 'out')
     copy_folders(src_directory, dest_directory, img_folders)
     # kopiowanie plików nie renderowanych
-    n_r_files = ['how.html', 'manifest.json']
+    n_r_files = ['how.html', 'manifest.json', 'song-controls.css', 'song-controls.js']
     n_src_directory = os.path.join(os.getcwd(), 'in/template')
     n_dest_directory = os.path.join(os.getcwd(), 'out')
     copy_files(n_src_directory, n_dest_directory, n_r_files)
