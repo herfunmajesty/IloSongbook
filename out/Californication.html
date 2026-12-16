@@ -4,7 +4,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover">
     <meta name="description" content="">
 	<link rel="icon" href="/images/icon.PNG" sizes="32x32" />
 	<link rel="manifest" href="/manifest.json" />
@@ -22,40 +22,6 @@
         .chord { font-weight: bold; color:red}
         #tab { font-size: 90%; font-family: Verdana, Tahoma, sans-serif; position: relative; z-index: 1; }
         #tab .alert, #tab .mark { position: relative; z-index: 1; }
-		#floatingButton { z-index: 1100; }
-		.auto-scroll-control {
-			position: fixed;
-			right: 20px;
-			bottom: 20px;
-			z-index: 1100;
-		}
-		.auto-scroll-btn {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			width: 48px;
-			height: 48px;
-			padding: 0;
-			border: 1px solid #d1d5db;
-			border-radius: 999px;
-			background: rgba(255, 255, 255, 0.95);
-			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-			color: #1f2937;
-			line-height: 1;
-			cursor: pointer;
-			transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-		}
-		.auto-scroll-btn:hover {
-			transform: translateY(-1px);
-			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
-		}
-		.auto-scroll-btn:active {
-			transform: translateY(0);
-		}
-		.auto-scroll-icon {
-			font-size: 1.05rem;
-			font-weight: 700;
-		}
         #options a {text-decoration: underline;}
 
 		/* Updated background color here to keep text covered */
@@ -89,7 +55,7 @@
 		.checkbox:checked + #infoBox {
 			display: block;
 		}
-		
+
 		@font-face {
 			font-family: 'Montserrat';
 			src:  url('fonts/Montserrat-Regular.ttf') format('truetype');
@@ -147,23 +113,6 @@
 			pointer-events: none; 
 		}
 
-		.theme-toggle {
-			position: absolute;
-			top: 12px;
-			right: 12px;
-			z-index: 2000;
-			border: 1px solid #ced4da;
-			border-radius: 999px;
-			background-color: #ffffff;
-			color: #212529;
-			padding: 6px 12px;
-			font-size: 0.875rem;
-		}
-
-		.theme-toggle:hover {
-			background-color: #f8f9fa;
-		}
-
 		body {
 			background-color: #ffffff;
 			color: #212529;
@@ -184,7 +133,6 @@
 		}
 
 		body.dark-mode .shadow,
-		body.dark-mode .theme-toggle,
 		body.dark-mode .btn-light,
 		body.dark-mode .chord-diagrams,
 		body.dark-mode .sticky {
@@ -192,7 +140,7 @@
 			color: #f1f1f1;
 			border-color: #595959;
 		}
-		
+
 		/* Specifically forces the chord container to match the body color */
         body.dark-mode #chordsContainer,
         body.dark-mode .sticky {
@@ -206,14 +154,9 @@
 			filter: invert(1) hue-rotate(180deg) contrast(0.95) !important;
 		}
 
-		body.dark-mode .auto-scroll-btn {
-			background: rgba(31, 31, 31, 0.95);
-			color: #f3f4f6;
-			border-color: #595959;
-		}
-
 
     </style>
+    <link rel="stylesheet" href="song-controls.css">
 
 </head>
 <!-- Google tag (gtag.js) -->
@@ -227,8 +170,6 @@
 </script>
 <body data-duration = 5.3>
 <!-- nie ma headera - czy tak wogle wolno? -->
-<button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">☼</button>
-
 <div class="container">
     <div class="row justify-content-center">      
 		<div class="col-lg-8 col-md-10 col-sm-12 my-3">
@@ -239,12 +180,12 @@
 				<h5 class="song-artist ultra-light ">
 					Red Hot Chili Peppers
 				</h5>
-			
+
 				<h5 class= ultra-light >
 					Level: 
 					<span class="badge rounded-pill badge-warning text-white">Medium</span>					
 				</h5>				
-			
+
 			</div>
 			
 				<div class="mt-3">							
@@ -282,7 +223,7 @@
 					
 						<img src="chords/E7.gif" alt="E7" title="E7" />
 					
-				
+
 				</div>
 				<!--<div class="div_box" id="devInfo" style="font-size: xx-small; position: fixed; right: 5px; top: 10px;">
 				  Dev info? <input type="checkbox" class="checkbox">
@@ -292,24 +233,20 @@
 				  <p id="scrollTimeStepInfo" style="font-size: xx-small;"></p>
 				  <p id="songDuration" style="font-size: xx-small;"></p>
 				</div>-->
-				<div id="floatingButton" class="auto-scroll-control">
-					<button id="myButton" onclick="toggleButton()" type="button" class="auto-scroll-btn" aria-label="Start auto-scroll" aria-pressed="false">
-						<span id="buttonIcon" class="auto-scroll-icon">▶</span>
-					</button>
-				</div>
 
-			
+
+
 			<div id="tab">
 				  <br>Intro:<br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><br><span class="chord">[Am]</span> Psychic spies from China try to <br><span class="chord">[F]</span> steal your mind's elation<br><span class="chord">[Am]</span> Little girls from Sweden dream of <br><span class="chord">[F]</span> silver screen quotations<br>And <span class="chord">[C//]</span> if you want these <span class="chord">[G//]</span> kind of dreams it's <span class="chord">[F//]</span> Californi<span class="chord">[Dm//]</span>cation<br><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><br>It's the <span class="chord">[Am]</span> edge of the world and all of <br><span class="chord">[F]</span> Western civilization<br>The <span class="chord">[Am]</span> sun may rise in the East at least it <br><span class="chord">[F]</span> settles in a final location<br>It's <span class="chord">[C//]</span> understood that <span class="chord">[G//]</span> Hollywood sells <span class="chord">[F//]</span> Californi<span class="chord">[Dm//]</span>cation<br><br><span class="chord">[Am]</span> uuuuuh <span class="chord">[F]</span> uuhh ..<br><span class="chord">[Am]</span> uuuuuh <span class="chord">[F]</span> uuhh ..<br><br><span class="chord">[Am]</span> Pay your surgeon very well to <br><span class="chord">[F]</span> break the spell of aging<br>Cel<span class="chord">[Am]</span>ebrity skin, is this your chin? Or <br><span class="chord">[F]</span> is that war your waging?<br><span class="chord">[Am]</span> First born uni<span class="chord">[F]</span>corn<br><span class="chord">[Am]</span> Hardcore soft <span class="chord">[F]</span> porn<br><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm//]</span>cation <span class="chord">[Am//]</span><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm//]</span>cation <strong><span class="chord">[stop]</span></strong> ..<br><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><br><span class="chord">[Am]</span> Marry me girl, be my fairy to the world, be my <br><span class="chord">[F]</span> very own constellation<br>A <span class="chord">[Am]</span> teenage bride with a baby inside getting <br><span class="chord">[F]</span> high on information<br>And <span class="chord">[C//]</span> buy me a star on the <span class="chord">[G//]</span> boulevard it's <span class="chord">[F//]</span> Californi<span class="chord">[Dm//]</span>cation<br><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><br><span class="chord">[Am]</span> Space may be the final frontier but it's <span class="chord">[F]</span> made in a Hollywood basement<br><span class="chord">[Am]</span> Cobain can you hear the spheres singing <span class="chord">[F]</span> songs off station to station?<br>And <span class="chord">[C]</span> Alderaan's not <span class="chord">[G]</span> far away it's <span class="chord">[F]</span> Californi<span class="chord">[Dm]</span>cation<br><br><span class="chord">[Am]</span> uuuuuh <span class="chord">[F]</span> uuhh ..<br><span class="chord">[Am]</span> uuuuuh <span class="chord">[F]</span> uuhh ..<br><br><span class="chord">[Am]</span> Born and raised by those who praise con<span class="chord">[F]</span>trol of population<br><span class="chord">[Am]</span> Everybody's been there and I <span class="chord">[F]</span> don't mean on vacation<br><span class="chord">[Am]</span> First born uni<span class="chord">[F]</span>corn<br><span class="chord">[Am]</span> Hardcore soft <span class="chord">[F]</span> porn<br><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm//]</span>cation <span class="chord">[Am//]</span><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm//]</span>cation <span class="chord">[Dm//]</span><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm//]</span>cation <span class="chord">[Am//]</span><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm//]</span>cation <strong><span class="chord">[stop]</span></strong> ..<br><br><span class="chord">[F#m]</span> <span class="chord">[D]</span> <br><span class="chord">[F#m]</span> <span class="chord">[D]</span> <br><span class="chord">[Bm//]</span> <span class="chord">[D//]</span> <span class="chord">[A//]</span> <span class="chord">[E7//]</span><br><span class="chord">[Bm//]</span> <span class="chord">[D//]</span> <span class="chord">[A//]</span> <span class="chord">[E7//]</span><br><span class="chord">[Bm//]</span> <span class="chord">[D//]</span> <span class="chord">[A//]</span> <span class="chord">[E7//]</span><br><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><span class="chord">[Am]</span> <span class="chord">[F]</span><br><br>De<span class="chord">[Am]</span>struction leads to a very rough road but it <br><span class="chord">[F]</span> also breeds creation<br>And <span class="chord">[Am]</span> earthquakes are to a girl's guitar they're <br><span class="chord">[F]</span> just another good vibration<br>And <span class="chord">[C//]</span> tidal waves couldn't <span class="chord">[G//]</span> save the world from <span class="chord">[F//]</span> Californi<span class="chord">[Dm//]</span>cation<br><br><span class="chord">[Am]</span> uuuuuh <span class="chord">[F]</span> uuhh ..<br><span class="chord">[Am]</span> uuuuuh <span class="chord">[F]</span> uuhh ..<br><br><span class="chord">[Am]</span> Pay your surgeon very well to <span class="chord">[F]</span> break the spell of aging<br><span class="chord">[Am]</span> Sicker than the rest, there is no test but <span class="chord">[F]</span> this is what you're craving<br><span class="chord">[Am]</span> First born uni<span class="chord">[F]</span>corn<br><span class="chord">[Am]</span> Hardcore soft <span class="chord">[F]</span> porn<br><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm//]</span>cation <span class="chord">[Am//]</span><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm]</span>cation <span class="chord">[Dm]</span><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm//]</span>cation <span class="chord">[Am//]</span><br><span class="chord">[C//]</span> Dream of Cali<span class="chord">[G//]</span>forni<span class="chord">[Dm/]</span>cation
 			</div>
 			<hr/>
 			<div id="options" class="mt-4">
 				<a href="songs.html"><strong>← Back</strong></a>
-				 
+
 			</div>
 
-			
-					
+
+
 			<div class="m-2 my-4 text-center">
 				<img src="/images/qrcode.png" class="img-fluid" alt="QR Code" width="100">
 			</div>
@@ -319,27 +256,11 @@
     </div>
 </div>
 
+<div id="floatingButton" class="song-controls">
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-icon-moon" aria-hidden="true">&#9789;</span><span class="theme-icon-sun" aria-hidden="true">&#9728;</span></button>
+<button id="myButton" type="button" class="auto-scroll-btn" aria-label="Start auto-scroll" aria-pressed="false"><svg class="auto-scroll-icon" viewBox="0 0 32 42" aria-hidden="true" focusable="false"><g class="auto-scroll-arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M16 3v24M6 19l10 10 10-10" /></g><g class="auto-scroll-pause" fill="currentColor"><rect x="7" y="8" width="6" height="26" rx="1"/><rect x="19" y="8" width="6" height="26" rx="1"/></g></svg></button></div>
+
 <script>
-(function() {
-	var key = 'ilo-theme';
-	var toggleButton = document.getElementById('themeToggle');
-
-	function applyTheme(theme) {
-		var isDark = theme === 'dark';
-		document.body.classList.toggle('dark-mode', isDark);
-		toggleButton.textContent = isDark ? '☾' : '☼';
-		toggleButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-		localStorage.setItem(key, isDark ? 'dark' : 'light');
-	}
-
-	var savedTheme = localStorage.getItem(key);
-	applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
-
-	toggleButton.addEventListener('click', function() {
-		applyTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
-	});
-})();
-
 window.onload = function initFloatingChords() {
 
     const chordsContainer = document.getElementById("chordsContainer") || document.getElementsByClassName("mt-4")[0];
@@ -381,70 +302,7 @@ window.onload = function initFloatingChords() {
 }
 </script>
 
-<script>
-var scrollInterval;
-var songDuration = parseFloat(document.body.dataset.duration);
-var scrollDuration = songDuration * 60 * 1000; // x min w milisekundach - w tym czasie stronama zostac przewinięta
-//var body = document.body,
-//    html = document.documentElement;
-//var height = Math.max( Math.max( body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight ) - window.innerHeight, 1);
-var height = document.getElementById('tab').clientHeight; //wysokość boxu div tab
-var scrollTimeStep =  scrollDuration / height; // czas co jaki ma być wywołana funkcja przewijania
-
-function updateAutoScrollButton(isRunning) {
-	var button = document.getElementById('myButton');
-	var icon = document.getElementById('buttonIcon');
-
-	if (!button || !icon) {
-		return;
-	}
-
-	icon.textContent = isRunning ? '■' : '▷';
-	// icon.textContent = isRunning ? '⏸' : '▶';  // Pause vs. Play
-	button.setAttribute('aria-pressed', isRunning ? 'true' : 'false');
-	button.setAttribute('aria-label', isRunning ? 'Stop auto-scroll' : 'Start auto-scroll');
-}
-
-function toggleButton() {
-	if (scrollInterval) { //jeśli scrollInterval był ustawiony w trakcie wywołania funkcji to zatrzymaj autoscroll
-    clearInterval(scrollInterval); // Zatrzymuje autoscrollowanie
-    scrollInterval = null;
-		updateAutoScrollButton(false);
-  } else { //w przeciwnym wypadku ustaw scroll interval i przewijaj chyba ze dotrzesz do końca strony
-		updateAutoScrollButton(true);
-    scrollInterval = setInterval(function() {
-      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
-        // Jeśli strona została przewinięta do końca, zatrzymaj autoscroll po 4 sekundach
-        setTimeout(function() {
-          clearInterval(scrollInterval);
-          scrollInterval = null;
-					updateAutoScrollButton(false);
-        }, 4000);
-      } else {
-        window.scrollBy({top: 1, behavior: "instant"}); // Uruchamia autoscrollowanie
-      }
-		height = document.getElementById('tab').clientHeight; //tylko dla infoboxa
-		scrollTimeStep =  scrollDuration / height; 
-		var checkBox = document.querySelector('.checkbox');
-		var devInfo = document.getElementById('infoBox');
-		if (checkBox && devInfo) {
-			devInfo.style.display = checkBox.checked ? 'block' : 'none';
-			// Aktualizuj wartości w infoBox
-			document.getElementById('heightInfo').textContent = 'Height: ' + height;
-			document.getElementById('scrollTimeStepInfo').textContent = 'Scroll Time Step: ' + scrollTimeStep.toFixed(1);
-			document.getElementById('songDuration').textContent = 'songDuration: ' + songDuration;
-		}
-    }, scrollTimeStep);
-  }
-}
-updateAutoScrollButton(false);
-// Zatrzymaj autoscroll, gdy strona jest opuszczana
-window.addEventListener('beforeunload', function() {
-  if (scrollInterval) {
-    clearInterval(scrollInterval);
-  }
-});
-</script>
+<script src="song-controls.js"></script>
 <script>
   function toggleDiv() {
     var checkBox = document.querySelector('.checkbox');
