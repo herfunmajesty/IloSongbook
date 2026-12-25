@@ -1,5 +1,5 @@
 // Service Worker for Krakow Ukulele Songbook PWA
-const CACHE_NAME = 'uke-songbook-20261129213422';
+const CACHE_NAME = 'uke-songbook-20261225202818';
 
 // Core application shell files needed for basic offline functionality
 const CORE_ASSETS = [

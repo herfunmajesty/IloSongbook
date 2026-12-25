@@ -5,7 +5,6 @@
 	var scrollInterval = null;
 	var endTimeout = null;
 	var songDuration = parseFloat(document.body.dataset.duration) || 4;
-	var autoScrollArrowSpeedMultiplier = 2;
 	var svgNamespace = 'http://www.w3.org/2000/svg';
 	var autoScrollLabel = document.createElementNS(svgNamespace, 'svg');
 	autoScrollLabel.setAttribute('class', 'auto-scroll-label');
@@ -44,12 +43,6 @@
 		autoScrollButton.setAttribute('aria-label', isRunning ? 'Stop auto-scroll' : 'Start auto-scroll');
 	}
 
-	function setArrowSpeed(scrollTimeStep) {
-		// CSS moves the arrow 30px over 60% of the cycle; this sets its speed relative to page scroll.
-		var cycleDuration = (30 / (0.6 * autoScrollArrowSpeedMultiplier)) * scrollTimeStep;
-		autoScrollButton.style.setProperty('--auto-scroll-arrow-duration', cycleDuration + 'ms');
-	}
-
 	function stopAutoScroll() {
 		if (scrollInterval) window.clearTimeout(scrollInterval);
 		if (endTimeout) window.clearTimeout(endTimeout);
@@ -68,7 +61,6 @@
 		var lyrics = document.getElementById('tab');
 		var scrollDuration = songDuration * 60 * 1000;
 		var scrollTimeStep = Math.max(1, scrollDuration / Math.max(lyrics.clientHeight, 1));
-		setArrowSpeed(scrollTimeStep);
 		function scrollStep() {
 			if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
 				if (!endTimeout) endTimeout = window.setTimeout(stopAutoScroll, 4000);
@@ -77,7 +69,6 @@
 
 			window.scrollBy({ top: 1, behavior: 'instant' });
 			scrollTimeStep = Math.max(1, scrollDuration / Math.max(lyrics.clientHeight, 1));
-			setArrowSpeed(scrollTimeStep);
 			scrollInterval = window.setTimeout(scrollStep, scrollTimeStep);
 		}
 		scrollInterval = window.setTimeout(scrollStep, scrollTimeStep);

@@ -156,23 +156,6 @@ ul { list-style: none; padding-left: 0; }
     100% { background-position: 0% 50%; }
 }
 
-.theme-toggle {
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 2000;
-    border: 1px solid #ced4da;
-    border-radius: 999px;
-    background-color: #ffffff;
-    color: #212529;
-    padding: 6px 12px;
-    font-size: 0.875rem;
-}
-
-.theme-toggle:hover {
-    background-color: #f8f9fa;
-}
-
 body {
     background-color: #ffffff;
     color: #212529;
@@ -197,12 +180,6 @@ body.dark-mode .custom-btn.btn-sort {
     background-color: #1e293b;
     color: #cbd5e1;
     border-color: #475569;
-}
-
-body.dark-mode .theme-toggle {
-    background-color: #1f1f1f;
-    color: #f1f1f1;
-    border-color: #595959;
 }
 
 body.dark-mode .lucky-button {
@@ -231,6 +208,7 @@ body.dark-mode .anniversary-title {
 }
 
 </style>
+<link rel="stylesheet" href="song-controls.css">
 </head>
 
 <!-- Google tag (gtag.js) -->
@@ -245,7 +223,9 @@ body.dark-mode .anniversary-title {
 <body>
 
 
-<button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">☼</button>
+<div id="floatingButton" class="song-controls">
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+</div>
 
 <header class="container text-center">
     <div class="m-2 mb-2 text-center">
@@ -2794,20 +2774,22 @@ body.dark-mode .anniversary-title {
 </div>
 
 <script>
-    // Theme Switcher (No storage)
+    // Theme Switcher (same storage key as song pages, so the choice carries over)
     (function() {
+        const themeKey = 'ilo-theme';
         const toggleButton = document.getElementById('themeToggle');
         const logo = document.getElementById('siteLogo');
 
         function applyTheme(isDark) {
             document.body.classList.toggle('dark-mode', isDark);
-            toggleButton.textContent = isDark ? '☾' : '☼';
             toggleButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
             if (logo) {
                 logo.src = isDark ? logo.dataset.darkLogo : logo.dataset.lightLogo;
             }
+            localStorage.setItem(themeKey, isDark ? 'dark' : 'light');
         }
 
+        applyTheme(localStorage.getItem(themeKey) === 'dark');
         toggleButton.addEventListener('click', function() {
             applyTheme(!document.body.classList.contains('dark-mode'));
         });

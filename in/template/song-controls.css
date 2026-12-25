@@ -47,6 +47,7 @@
 	outline-offset: 2px;
 }
 
+#floatingButton .theme-icon { width: 26px; height: 26px; display: block; }
 #floatingButton .theme-icon-sun { display: none; }
 body.dark-mode #floatingButton .theme-toggle {
 	background: #fff !important;
@@ -57,7 +58,7 @@ body.dark-mode #floatingButton .theme-toggle:focus-visible {
 	background: #eee !important;
 }
 body.dark-mode #floatingButton .theme-icon-moon { display: none; }
-body.dark-mode #floatingButton .theme-icon-sun { display: inline; }
+body.dark-mode #floatingButton .theme-icon-sun { display: block; }
 
 #floatingButton .auto-scroll-btn {
 	width: 72px;
@@ -110,22 +111,13 @@ body.dark-mode #floatingButton .theme-icon-sun { display: inline; }
 	transform-box: fill-box;
 	transform-origin: center;
 }
-#floatingButton .auto-scroll-btn[aria-pressed="true"] .auto-scroll-arrow {
-	animation: auto-scroll-arrow var(--auto-scroll-arrow-duration, 1.25s) linear infinite;
-}
+/* Off: arrow gently pulses as a reminder. On: a still pause icon, so nothing competes with the scrolling text. */
 #floatingButton .auto-scroll-btn[aria-pressed="false"] .auto-scroll-arrow {
 	animation: auto-scroll-reminder 1s ease-in-out infinite;
 }
 #floatingButton .auto-scroll-pause { display: none; }
-
-@keyframes auto-scroll-arrow {
-	0%, 4% { opacity: 1; transform: translateY(-16px); }
-	64% { opacity: 1; transform: translateY(14px); }
-	68% { opacity: 0; transform: translateY(14px); }
-	69% { opacity: 0; transform: translateY(-16px); }
-	71% { opacity: 0; transform: translateY(-16px); }
-	75.5%, 100% { opacity: 1; transform: translateY(-16px); }
-}
+#floatingButton .auto-scroll-btn[aria-pressed="true"] .auto-scroll-arrow { display: none; }
+#floatingButton .auto-scroll-btn[aria-pressed="true"] .auto-scroll-pause { display: inline; }
 
 @keyframes auto-scroll-reminder {
 	0%, 100% { transform: scale(1); }
@@ -133,6 +125,5 @@ body.dark-mode #floatingButton .theme-icon-sun { display: inline; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	#floatingButton .auto-scroll-btn[aria-pressed="true"] .auto-scroll-arrow,
 	#floatingButton .auto-scroll-btn[aria-pressed="false"] .auto-scroll-arrow { animation: none; }
 }
